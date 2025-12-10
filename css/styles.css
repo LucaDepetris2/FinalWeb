@@ -1,0 +1,199 @@
+/* --- RESETEO BÁSICO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    padding-top: 80px;
+    /* Espacio para que el nav fijo no tape nada */
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* --- 1. BARRA DE NAVEGACIÓN RESPONSIVA (Requisito PDF) --- */
+nav {
+    background-color: #222;
+    /* Color oscuro */
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    /* Logo a la izq, links a la der */
+    align-items: center;
+    padding: 1rem 2rem;
+    position: fixed;
+    /* Requisito: Acompaña al scroll */
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+nav .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #00d2ff;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #00d2ff;
+}
+
+/* MEDIA QUERY: ESTILO PARA CELULARES (Menos de 768px) */
+@media (max-width: 768px) {
+    nav {
+        flex-direction: column;
+        /* Pone el logo arriba y los links abajo */
+        padding: 1rem;
+    }
+
+    nav ul {
+        margin-top: 15px;
+        width: 100%;
+        justify-content: center;
+        gap: 20px;
+    }
+
+    body {
+        padding-top: 110px;
+    }
+
+    /* Ajuste de espacio para nav más alto */
+}
+
+/* --- CONTENEDOR PRINCIPAL --- */
+.container {
+    max-width: 1000px;
+    width: 90%;
+    /* Ocupa el 90% de la pantalla en celulares */
+    margin: 20px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Imágenes responsivas */
+.hero-img {
+    width: 100%;
+    height: auto;
+    /* Mantiene la proporción */
+    max-height: 350px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+/* --- TABLA RESPONSIVA (Para Admin) --- */
+/* Esto permite que la tabla tenga scroll horizontal en celular sin romper el sitio */
+.table-responsive {
+    overflow-x: auto;
+    width: 100%;
+    margin-top: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    /* Fuerza un ancho mínimo para que no se apriete todo */
+}
+
+th,
+td {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: left;
+}
+
+th {
+    background-color: #00d2ff;
+    color: #fff;
+}
+
+/* --- FORMULARIOS --- */
+.form-group {
+    margin-bottom: 15px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+/* Botones */
+button {
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button.btn-add {
+    background: #28a745;
+    color: white;
+    padding: 12px;
+    border: none;
+    cursor: pointer;
+    width: 100%;
+}
+
+button.btn-add:hover {
+    background: #218838;
+}
+
+button.btn-delete {
+    background: #dc3545;
+    color: white;
+    padding: 8px 12px;
+    border: none;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+button.btn-delete:hover {
+    background: #c82333;
+}
+
+/* --- 2. BOTÓN FLOTANTE --- */
+.float-btn {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: #25d366;
+    color: #FFF;
+    border-radius: 50%;
+    text-align: center;
+    font-size: 30px;
+    display: flex;
+    /* Centra el icono perfectamente */
+    align-items: center;
+    justify-content: center;
+    box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+    text-decoration: none;
+    z-index: 2000;
+}
+
+.float-btn:hover {
+    background-color: #128c7e;
+    transform: scale(1.1);
+    transition: 0.3s;
+}
